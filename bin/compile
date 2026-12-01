@@ -39,7 +39,8 @@ install_jq() {
   log "Downloading jq ..."
   mkdir -p "$BUILD_DIR/vendor/sfdx/jq"
   cd "$BUILD_DIR/vendor/sfdx/jq"
-  wget --quiet -O jq https://github.com/stedolan/jq/releases/download/jq-1.5/jq-linux64
+  curl --fail --silent --location -o jq \
+  "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64"
   chmod +x jq
 }
 
